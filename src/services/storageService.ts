@@ -8,6 +8,7 @@ export const DEFAULT_SAVE: PlayerSave = {
   coins: 50,
   removeAds: false,
   soundEnabled: true,
+  musicEnabled: true,
   hapticsEnabled: true,
   colorblindMode: false,
   activeTheme: 'cafe-cream',

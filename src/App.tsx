@@ -85,12 +85,30 @@ export const App: React.FC = () => {
 
   const theme = THEMES[save.activeTheme];
 
-  // Sync audio, haptics, and persistence
+  // Sync audio, music, haptics, and persistence
   useEffect(() => {
     asmrAudio.setEnabled(save.soundEnabled);
+    asmrAudio.setMusicEnabled(save.musicEnabled);
     hapticsService.setEnabled(save.hapticsEnabled);
     persistSave(save);
   }, [save]);
+
+  // Unlock background chill music on first touch & pause when app goes background
+  useEffect(() => {
+    const unlock = () => {
+      asmrAudio.unlockAndStartMusic();
+      window.removeEventListener('pointerdown', unlock);
+    };
+    const handleVisibility = () => {
+      asmrAudio.setAppHidden(document.hidden);
+    };
+    window.addEventListener('pointerdown', unlock, { passive: true });
+    document.addEventListener('visibilitychange', handleVisibility);
+    return () => {
+      window.removeEventListener('pointerdown', unlock);
+      document.removeEventListener('visibilitychange', handleVisibility);
+    };
+  }, []);
 
   // Connect AdMob SDK / simulator modal & telemetry listener
   useEffect(() => {
@@ -719,6 +737,9 @@ export const App: React.FC = () => {
           onClose={() => setShowSettings(false)}
           onToggleSound={() =>
             setSave((prev) => ({ ...prev, soundEnabled: !prev.soundEnabled }))
+          }
+          onToggleMusic={() =>
+            setSave((prev) => ({ ...prev, musicEnabled: !prev.musicEnabled }))
           }
           onToggleHaptics={() =>
             setSave((prev) => ({ ...prev, hapticsEnabled: !prev.hapticsEnabled }))

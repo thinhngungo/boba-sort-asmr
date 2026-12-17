@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import {
   BarChart3,
   Eye,
+  Music,
   RotateCcw,
   SlidersHorizontal,
   Smartphone,
@@ -17,6 +18,7 @@ interface SettingsModalProps {
   adStats: AdStats;
   onClose: () => void;
   onToggleSound: () => void;
+  onToggleMusic: () => void;
   onToggleHaptics: () => void;
   onToggleColorblind: () => void;
   onJumpToLevel: (level: number) => void;
@@ -29,6 +31,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   adStats,
   onClose,
   onToggleSound,
+  onToggleMusic,
   onToggleHaptics,
   onToggleColorblind,
   onJumpToLevel,
@@ -63,6 +66,17 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 type="checkbox"
                 checked={save.soundEnabled}
                 onChange={onToggleSound}
+              />
+            </label>
+
+            <label className="toggle-row">
+              <span className="toggle-label">
+                <Music size={17} /> Chill Background Music
+              </span>
+              <input
+                type="checkbox"
+                checked={save.musicEnabled}
+                onChange={onToggleMusic}
               />
             </label>
 

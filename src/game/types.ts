@@ -72,6 +72,7 @@ export interface PlayerSave {
   coins: number;
   removeAds: boolean;
   soundEnabled: boolean;
+  musicEnabled: boolean;
   hapticsEnabled: boolean;
   colorblindMode: boolean;
   activeTheme: ThemeId;
