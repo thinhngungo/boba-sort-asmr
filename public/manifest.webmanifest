@@ -1,0 +1,24 @@
+{
+  "name": "Boba Sort ASMR",
+  "short_name": "Boba Sort",
+  "description": "Cozy ASMR liquid-sorting boba tea puzzle game. Play offline!",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF7EE",
+  "theme_color": "#D96B43",
+  "icons": [
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
