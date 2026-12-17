@@ -27,7 +27,7 @@ class AsmrAudioEngine {
   public setMusicEnabled(enabled: boolean): void {
     this.musicEnabled = enabled;
     if (this.musicBus && this.ctx) {
-      this.musicBus.gain.setTargetAtTime(enabled && !this.isHidden ? 0.24 : 0, this.ctx.currentTime, 0.15);
+      this.musicBus.gain.setTargetAtTime(enabled && !this.isHidden ? 0.58 : 0, this.ctx.currentTime, 0.12);
     }
     if (enabled && !this.isHidden) {
       this.startBgmLoop();
@@ -40,7 +40,7 @@ class AsmrAudioEngine {
     this.isHidden = hidden;
     if (this.musicBus && this.ctx) {
       this.musicBus.gain.setTargetAtTime(
-        this.musicEnabled && !hidden ? 0.24 : 0,
+        this.musicEnabled && !hidden ? 0.58 : 0,
         this.ctx.currentTime,
         0.1
       );
@@ -73,17 +73,17 @@ class AsmrAudioEngine {
       // Master warm low-pass filter removes all harsh high-frequency ringing
       const warmFilter = this.ctx.createBiquadFilter();
       warmFilter.type = 'lowpass';
-      warmFilter.frequency.setValueAtTime(2100, this.ctx.currentTime);
-      warmFilter.Q.setValueAtTime(0.6, this.ctx.currentTime);
+      warmFilter.frequency.setValueAtTime(1450, this.ctx.currentTime);
+      warmFilter.Q.setValueAtTime(0.5, this.ctx.currentTime);
 
       this.masterBus = this.ctx.createGain();
-      this.masterBus.gain.setValueAtTime(0.85, this.ctx.currentTime);
+      this.masterBus.gain.setValueAtTime(0.9, this.ctx.currentTime);
 
       this.sfxBus = this.ctx.createGain();
-      this.sfxBus.gain.setValueAtTime(this.soundEnabled ? 0.9 : 0, this.ctx.currentTime);
+      this.sfxBus.gain.setValueAtTime(this.soundEnabled ? 0.75 : 0, this.ctx.currentTime);
 
       this.musicBus = this.ctx.createGain();
-      this.musicBus.gain.setValueAtTime(this.musicEnabled ? 0.24 : 0, this.ctx.currentTime);
+      this.musicBus.gain.setValueAtTime(this.musicEnabled ? 0.58 : 0, this.ctx.currentTime);
 
       this.sfxBus.connect(warmFilter);
       this.musicBus.connect(warmFilter);
@@ -166,7 +166,7 @@ class AsmrAudioEngine {
           filter.frequency.setValueAtTime(680, t);
 
           gain.gain.setValueAtTime(0.0001, t);
-          gain.gain.linearRampToValueAtTime(idx === 0 ? 0.14 : 0.085, t + 0.18);
+          gain.gain.linearRampToValueAtTime(idx === 0 ? 0.22 : 0.14, t + 0.18);
           gain.gain.exponentialRampToValueAtTime(0.0008, t + 2.85);
 
           osc.connect(filter);
@@ -188,7 +188,7 @@ class AsmrAudioEngine {
         osc.frequency.setValueAtTime(noteFreq, now);
 
         gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(0.065, now + 0.045);
+        gain.gain.linearRampToValueAtTime(0.13, now + 0.045);
         gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.85);
 
         osc.connect(gain);
